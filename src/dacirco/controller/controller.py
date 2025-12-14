@@ -12,6 +12,9 @@ from dacirco.controller.events import TCWorkerErrorEvent, TCWorkerEvent
 from dacirco.controller.grace_period import GracePeriod
 from dacirco.controller.minimize_workers import MinimizeWorkers
 from dacirco.controller.my_scheduling_algorithm import MySchedulingAlgorithm
+from dacirco.controller.my_scheduling_algorithm2 import MySchedulingAlgorithm2
+from dacirco.controller.my_scheduling_algorithm1 import MySchedulingAlgorithm1
+
 from dacirco.controller.pod_manager import PodManager
 from dacirco.controller.scheduler import Scheduler
 from dacirco.controller.send_task_protocol import SendTaskToWorker
@@ -179,6 +182,19 @@ class DaCircoController:
             self._scheduler: Scheduler = MySchedulingAlgorithm(
                 sched_params=sched_params, pod_params=pod_params, vm_params=vm_params
             )
+        if self._algorithm is AlgorithmName.my_scheduling_algorithm2:
+            self._scheduler: Scheduler = MySchedulingAlgorithm2(
+        sched_params=sched_params,
+        pod_params=pod_params,
+        vm_params=vm_params,
+            )
+        if self._algorithm is AlgorithmName.my_scheduling_algorithm1:
+            self._scheduler: Scheduler = MySchedulingAlgorithm1(
+        sched_params=sched_params,
+        pod_params=pod_params,
+        vm_params=vm_params,
+            )
+
 
     def new_request(
         self,
