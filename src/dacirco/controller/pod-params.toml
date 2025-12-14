@@ -5,3 +5,11 @@ memory_request = "1.4Gi"
 cpu_limit = "4"
 memory_limit = "4Gi"
 node_selector = ""
+[test]
+image = "gitlab-df-registry.imt-atlantique.fr/pcloud/dacirco-cr/dacirco:latest"
+cpu_request = "3"          # Demande de 3 vCPU au lieu de 1
+memory_request = "3Gi"     # Demande de 3Gi de RAM au lieu de 1.4Gi
+cpu_limit = "6"            # Limite à 6 vCPU au lieu de 4
+memory_limit = "6Gi"       # Limite à 6Gi de RAM au lieu de 4Gi
+node_selector = ""         # Vous pouvez définir un nœud spécifique si nécessaire
+
