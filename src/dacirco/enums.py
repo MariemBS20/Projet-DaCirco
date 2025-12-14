@@ -18,7 +18,9 @@ class AlgorithmName(str, Enum):
     minimize_workers = "minimize-workers"
     grace_period = "grace-period"
     my_scheduling_algorithm = "my-scheduling-algorithm"
-
+    my_scheduling_algorithm2 = "my-scheduling-algorithm2"
+    my_scheduling_algorithm1  = "my-scheduling-algorithm1"
+        
 
 class TCWorkerStatus(str, Enum):
     """Enum for the worker status."""
